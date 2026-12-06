@@ -99,7 +99,8 @@ It provides an overview of the system architecture, its main components, and the
 
 The following diagram represents the complete system architecture.
 
-```mermaid classDiagram
+```mermaid
+classDiagram
     direction TB
 
     class Customer {
