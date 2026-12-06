@@ -97,8 +97,6 @@ It provides an overview of the system architecture, its main components, and the
 
 ## 10. UML Class Diagram
 
-The following diagram illustrates the overall structure of the Online Food Delivery System, including its classes, attributes, methods, and relationships.
+The following diagram represents the complete system architecture.
 
-![Online Food Delivery System UML Class Diagram](diagrams/class-diagram.png)
-
-The original Mermaid source code is available in the `diagrams/class-diagram.mmd` file.
+```mermaid
