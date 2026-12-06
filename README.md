@@ -100,3 +100,148 @@ It provides an overview of the system architecture, its main components, and the
 The following diagram represents the complete system architecture.
 
 ```mermaid
+
+classDiagram
+    direction TB
+
+    class Customer {
+        -int customerId
+        -String name
+        -String email
+        -String phone
+        +register()
+        +login()
+        +updateProfile()
+        +placeOrder()
+        +viewOrderHistory()
+        +writeReview()
+    }
+
+    class Restaurant {
+        -int restaurantId
+        -String name
+        -String address
+        -String phone
+        -double rating
+        -boolean isOpen
+        +addFood()
+        +removeFood()
+        +updateMenu()
+        +acceptOrder()
+        +updateOrderStatus()
+    }
+
+    class Food {
+        -int foodId
+        -String name
+        -String description
+        -double price
+        -boolean isAvailable
+        +updatePrice()
+        +updateAvailability()
+        +getFoodDetails()
+    }
+
+    class Category {
+        -int categoryId
+        -String categoryName
+        -String description
+        +addCategory()
+        +updateCategory()
+        +removeCategory()
+    }
+
+    class Order {
+        -int orderId
+        -Date orderDate
+        -String status
+        -double totalAmount
+        +createOrder()
+        +calculateTotal()
+        +cancelOrder()
+        +updateStatus()
+        +trackOrder()
+    }
+
+    class OrderItem {
+        -int orderItemId
+        -int quantity
+        -double unitPrice
+        +calculateSubtotal()
+        +updateQuantity()
+    }
+
+    class DeliveryPartner {
+        -int partnerId
+        -String name
+        -String phone
+        -boolean isAvailable
+        +acceptDelivery()
+        +deliverOrder()
+        +updateAvailability()
+    }
+
+    class Payment {
+        -int paymentId
+        -double amount
+        -String paymentMethod
+        -String paymentStatus
+        -Date paymentDate
+        +processPayment()
+        +refundPayment()
+        +verifyPayment()
+    }
+
+    class Address {
+        -int addressId
+        -String street
+        -String city
+        -String postalCode
+        -String country
+        +addAddress()
+        +updateAddress()
+        +deleteAddress()
+    }
+
+    class Review {
+        -int reviewId
+        -int rating
+        -String comment
+        -Date reviewDate
+        +submitReview()
+        +updateReview()
+        +deleteReview()
+    }
+
+    class OnlineFoodDeliverySystem {
+        +main()
+        +manageCustomers()
+        +manageRestaurants()
+        +manageOrders()
+        +managePayments()
+        +manageDeliveries()
+    }
+
+    Customer "1" --> "0..*" Order : places
+    Customer "1" --> "0..*" Address : owns
+    Customer "1" --> "0..*" Review : writes
+
+    Restaurant "1" o-- "0..*" Food : offers
+    Category "1" --> "0..*" Food : categorizes
+    Restaurant "1" --> "0..*" Order : receives
+
+    Order "1" *-- "1..*" OrderItem : contains
+    Food "1" --> "0..*" OrderItem : selected as
+
+    Order "1" --> "0..1" Payment : has
+    Order "0..*" --> "0..1" DeliveryPartner : assigned to
+    Order "0..*" --> "1" Address : delivered to
+
+    Restaurant "1" --> "0..*" Review : receives
+
+    OnlineFoodDeliverySystem ..> Customer : manages
+    OnlineFoodDeliverySystem ..> Restaurant : manages
+    OnlineFoodDeliverySystem ..> Order : manages
+    OnlineFoodDeliverySystem ..> Payment : processes
+```
+
